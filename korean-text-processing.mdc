@@ -1,0 +1,42 @@
+---
+globs: *.py
+description: Korean text processing and clustering guidelines
+---
+
+# Korean Text Processing Guidelines
+
+## Encoding and Character Handling
+
+- Always use UTF-8 encoding for Korean text files
+- Use `encoding='utf-8-sig'` for CSV files to ensure Excel compatibility
+- Handle SSL certificate issues when downloading Korean models from Hugging Face
+
+## Korean Text Clustering Best Practices
+
+### Model Selection Priority
+1. `snunlp/KR-SBERT-V40K-klueNLI-augSTS` (Korean-specific)
+2. `jhgan/ko-sroberta-multitask` (Korean RoBERTa)
+3. Multilingual models as fallback
+4. TF-IDF + SVD as final fallback
+
+### SSL Issues Resolution
+```python
+import ssl
+import os
+
+# SSL certificate verification bypass
+ssl._create_default_https_context = ssl._create_unverified_context
+os.environ['CURL_CA_BUNDLE'] = ''
+os.environ['REQUESTS_CA_BUNDLE'] = ''
+```
+
+### CSV Output Format
+- Always use UTF-8 BOM encoding for Korean text
+- Include cluster ID and semantic topic labels
+- Ensure Excel compatibility with proper encoding
+
+## Error Handling
+
+- Implement fallback mechanisms for model loading failures
+- Handle network connectivity issues gracefully
+- Provide meaningful error messages in Korean when appropriate

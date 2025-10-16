@@ -1,0 +1,56 @@
+---
+globs: *.py
+description: Clustering algorithm configuration and optimization
+---
+
+# Clustering Algorithm Guidelines
+
+## HDBSCAN Configuration
+
+### Default Parameters
+```python
+clusterer = hdbscan.HDBSCAN(
+    min_cluster_size=5,           # Minimum cluster size
+    metric='euclidean',            # Distance metric
+    cluster_selection_method='eom' # Cluster selection method
+)
+```
+
+### UMAP Dimensionality Reduction
+```python
+reducer = umap.UMAP(
+    n_neighbors=15,                # Local neighborhood size
+    n_components=5,               # Output dimensions
+    metric='cosine',              # Distance metric
+    random_state=42              # Reproducibility
+)
+```
+
+## Clustering Quality Assessment
+
+### Key Metrics to Monitor
+- Number of clusters vs noise points ratio
+- Cluster size distribution
+- Silhouette score (if applicable)
+- Keyword coherence within clusters
+
+### Parameter Tuning Guidelines
+- **min_cluster_size**: Smaller values = more clusters, larger values = fewer clusters
+- **n_neighbors (UMAP)**: Higher values = more global structure, lower values = more local structure
+- **n_components (UMAP)**: Balance between information preservation and computational efficiency
+
+## Topic Label Generation
+
+### TF-IDF Configuration
+```python
+vectorizer = TfidfVectorizer(
+    max_df=0.8,                   # Ignore terms in >80% of docs
+    min_df=1,                     # Ignore terms in <1 doc
+    ngram_range=(1, 2)            # Use 1-grams and 2-grams
+)
+```
+
+### Keyword Selection
+- Use mean TF-IDF scores for cluster-specific keywords
+- Consider both frequency and discriminative power
+- Filter out common stopwords and noise terms

@@ -1,0 +1,70 @@
+---
+globs: *.py
+description: Error handling and fallback mechanisms
+---
+
+# Error Handling and Fallback Mechanisms
+
+## SSL Certificate Issues
+
+### Problem
+Hugging Face model downloads fail due to SSL certificate verification errors in corporate/restricted networks.
+
+### Solution Pattern
+```python
+def setup_ssl_fix():
+    import ssl
+    import os
+    
+    # Disable SSL verification
+    ssl._create_default_https_context = ssl._create_unverified_context
+    
+    # Clear certificate bundles
+    os.environ['CURL_CA_BUNDLE'] = ''
+    os.environ['REQUESTS_CA_BUNDLE'] = ''
+    os.environ['HF_HUB_DISABLE_TELEMETRY'] = '1'
+```
+
+## Model Loading Fallback Chain
+
+### Priority Order
+1. **Primary**: `snunlp/KR-SBERT-V40K-klueNLI-augSTS` (Korean-specific)
+2. **Secondary**: `jhgan/ko-sroberta-multitask` (Korean RoBERTa)
+3. **Tertiary**: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
+4. **Fallback**: `sentence-transformers/all-MiniLM-L6-v2`
+5. **Final**: TF-IDF + SVD representation
+
+### Implementation Pattern
+```python
+model_options = [
+    'snunlp/KR-SBERT-V40K-klueNLI-augSTS',
+    'jhgan/ko-sroberta-multitask',
+    'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2',
+    'sentence-transformers/all-MiniLM-L6-v2'
+]
+
+for model_name in model_options:
+    try:
+        model = SentenceTransformer(model_name)
+        break
+    except Exception as e:
+        print(f"Failed to load {model_name}: {str(e)}")
+        continue
+
+if model is None:
+    # Use TF-IDF + SVD fallback
+    return embed_sentences_fallback(sentences)
+```
+
+## Graceful Degradation
+
+### When All Models Fail
+- Automatically switch to TF-IDF + SVD
+- Inform user about fallback method
+- Continue processing with reduced quality
+- Log the fallback reason for debugging
+
+### User Communication
+- Clear error messages explaining what happened
+- Information about fallback methods being used
+- Suggestions for resolving issues (network, SSL, etc.)

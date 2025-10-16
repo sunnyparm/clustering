@@ -1,0 +1,37 @@
+---
+alwaysApply: true
+---
+
+# Korean Text Clustering Project Structure
+
+This is a Korean text clustering project using Sentence-BERT and HDBSCAN.
+
+## Main Files
+
+- [한국어클러스터링.py](mdc:한국어클러스터링.py) - Main clustering script with semantic topic labeling
+- [cluster_assignments_with_names_00.csv](mdc:cluster_assignments_with_names_00.csv) - Output CSV with cluster assignments and topic names
+
+## Project Purpose
+
+This project clusters Korean document titles using:
+1. **Sentence-BERT embeddings** for semantic similarity
+2. **UMAP** for dimensionality reduction (optional)
+3. **HDBSCAN** for clustering
+4. **TF-IDF** for keyword extraction and topic labeling
+
+## Key Features
+
+- SSL certificate issue handling for Hugging Face model downloads
+- Fallback to TF-IDF + SVD when pre-trained models fail
+- Automatic topic label generation for clusters
+- UTF-8 BOM encoding for Excel compatibility
+- Korean language support with proper encoding
+
+## Dependencies
+
+- sentence-transformers
+- umap-learn  
+- hdbscan
+- pandas
+- numpy
+- scikit-learn

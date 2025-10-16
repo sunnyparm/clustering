@@ -1,0 +1,49 @@
+---
+globs: *.csv,*.py
+description: CSV output format and encoding standards
+---
+
+# CSV Output Format Standards
+
+## Required Columns
+
+### Basic Cluster Assignment
+- `title`: Original document title
+- `cluster`: Numeric cluster ID (-1 for noise points)
+
+### Enhanced with Topic Labels
+- `title`: Original document title  
+- `cluster`: Numeric cluster ID
+- `topic_name`: Human-readable semantic topic label
+- `keywords`: Top representative keywords (optional)
+
+## Encoding Standards
+
+### UTF-8 BOM for Excel Compatibility
+```python
+df.to_csv('output.csv', index=False, encoding='utf-8-sig')
+```
+
+### Why UTF-8 BOM?
+- Ensures proper Korean character display in Excel
+- Prevents character encoding issues
+- Maintains compatibility across different systems
+
+## Output File Naming Convention
+
+- `cluster_assignments.csv` - Basic cluster assignments
+- `cluster_assignments_with_names.csv` - Enhanced with topic labels
+- `cluster_assignments_fixed.csv` - UTF-8 BOM corrected version
+
+## Data Quality Checks
+
+### Before Saving CSV
+1. Verify Korean characters display correctly
+2. Check for proper cluster ID distribution
+3. Ensure no missing values in critical columns
+4. Validate UTF-8 encoding
+
+### Excel Opening Instructions
+- Use "Data" → "From Text/CSV" in Excel
+- Select UTF-8 encoding
+- Or open directly if UTF-8 BOM is present

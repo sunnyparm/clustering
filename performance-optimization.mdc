@@ -1,0 +1,59 @@
+---
+globs: *.py
+description: Performance optimization for text clustering
+---
+
+# Performance Optimization Guidelines
+
+## Memory Management
+
+### Large Dataset Handling
+- Process documents in batches for very large datasets
+- Use `show_progress_bar=True` for user feedback
+- Consider memory usage with large embedding matrices
+
+### Embedding Computation
+```python
+# Efficient batch processing
+embeddings = model.encode(sentences, show_progress_bar=True, batch_size=32)
+```
+
+## Computational Efficiency
+
+### UMAP Parameters
+- **n_components**: Balance between information preservation and speed
+  - 5-10 components for most cases
+  - Higher values for complex datasets
+- **n_neighbors**: Affects computation time
+  - 15-30 for most cases
+  - Higher values = more global structure, slower computation
+
+### HDBSCAN Optimization
+- **min_cluster_size**: Larger values = faster computation, fewer clusters
+- **metric**: 'euclidean' is faster than 'cosine' for UMAP-reduced data
+- Consider using approximate methods for very large datasets
+
+## Model Selection Strategy
+
+### Performance vs Quality Trade-offs
+1. **Best Quality**: Korean-specific models (slower download, better results)
+2. **Balanced**: Multilingual models (faster, good results)
+3. **Fastest**: TF-IDF + SVD (no download, acceptable results)
+
+### Caching Considerations
+- Models are cached after first download
+- Consider pre-downloading models for production use
+- Use local model paths when available
+
+## Resource Monitoring
+
+### Key Metrics to Track
+- Memory usage during embedding computation
+- Processing time per document
+- Cluster quality metrics (silhouette score, etc.)
+- Model loading time
+
+### Optimization Tips
+- Use smaller batch sizes if memory is limited
+- Consider skipping UMAP for very high-dimensional embeddings
+- Pre-process text to remove noise and improve clustering quality
